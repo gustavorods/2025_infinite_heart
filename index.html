@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>vai clicando no coração</title>
+  <style>
+    :root{ --bg:#0f1724; --accent:#ff4d6d; --muted:#9ca3af; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, sans-serif}
+    body{display:grid;place-items:center;background:radial-gradient(800px 400px at 10% 10%, #122032 0%, var(--bg) 30%);color:#fff;padding:10px;text-align:center}
+
+    h1{font-size:clamp(18px,5vw,28px);margin:0 0 10px}
+    p{font-size:clamp(14px,4vw,18px);color:var(--muted);margin:0 0 20px}
+
+    .heart-wrap{display:grid;place-items:center;cursor:pointer;user-select:none}
+    .heart{width:120px;height:120px;transform-origin:center;transition:transform 260ms cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,0.4))}
+
+    .info{margin-top:16px;font-size:clamp(14px,4vw,18px);color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>vai clicando no coração</h1>
+    <p>até ele atingir o tanto que eu te amo</p>
+
+    <div class="heart-wrap" id="heartWrap">
+      <svg class="heart" id="heart" viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+        <path fill="url(#g)" d="M23.6 0c-2.7 0-5.1 1.6-6.6 3.9C15.5 1.6 13.1 0 10.4 0 4.7 0 0 4.7 0 10.4c0 7.1 6.3 11.5 15.9 18.6l.1.1.1-.1C25.7 21.9 32 17.5 32 10.4 32 4.7 27.3 0 21.6 0z"/>
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0%" stop-color="#ff6b88"/>
+            <stop offset="100%" stop-color="#ff2d5a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="info">Cliques: <span id="clickCount">0</span></div>
+  </main>
+
+  <script>
+    (function(){
+      const heart = document.getElementById('heart');
+      const heartWrap = document.getElementById('heartWrap');
+      const clickCountEl = document.getElementById('clickCount');
+
+      const KEY_SCALE = 'infiniteLove_scale_v1';
+      const KEY_CLICKS = 'infiniteLove_clicks_v1';
+
+      let scale = parseFloat(localStorage.getItem(KEY_SCALE)) || 1;
+      let clicks = parseInt(localStorage.getItem(KEY_CLICKS)) || 0;
+
+      function apply(){
+        heart.style.transform = `scale(${scale})`;
+        clickCountEl.textContent = clicks;
+      }
+      apply();
+
+      function increase(){
+        scale = Number((scale * 1.1).toPrecision(12));
+        clicks += 1;
+        localStorage.setItem(KEY_SCALE, scale);
+        localStorage.setItem(KEY_CLICKS, clicks);
+        apply();
+      }
+
+      heartWrap.addEventListener('click', increase);
+    })();
+  </script>
+</body>
+</html>
